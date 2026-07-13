@@ -1,0 +1,23 @@
+{
+  "name": "tourlek-affiliate-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 execute affiliate_bot --local --file=./src/db/schema.sql",
+    "db:migrate:remote": "wrangler d1 execute affiliate_bot --remote --file=./src/db/schema.sql",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250101.0",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5",
+    "wrangler": "^3.78.10"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.27.3"
+  }
+}

@@ -1,0 +1,34 @@
+name = "tourlek-affiliate-bot"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Runs the full discover -> content -> publish -> track loop every hour.
+# Adjust to taste once you've confirmed real API rate limits.
+[triggers]
+crons = ["0 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "affiliate_bot"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+# Set to "true" to force all providers (discovery/publish) into mock mode
+# regardless of which secrets are configured. Useful until real accounts exist.
+FORCE_MOCK_MODE = "true"
+# Which platforms this loop should run for: "shopee", "tiktok", or "both"
+ENABLED_PLATFORMS = "both"
+# How many products to pick per run
+PRODUCTS_PER_RUN = "3"
+
+# Secrets (set via `wrangler secret put <NAME>`, never commit real values):
+#   ANTHROPIC_API_KEY
+#   SHOPEE_APP_ID
+#   SHOPEE_APP_SECRET
+#   TIKTOK_APP_KEY
+#   TIKTOK_APP_SECRET
+#   TIKTOK_ACCESS_TOKEN
+#   FACEBOOK_PAGE_ID
+#   FACEBOOK_PAGE_ACCESS_TOKEN
+#   INSTAGRAM_BUSINESS_ACCOUNT_ID
